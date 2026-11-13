@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#1a1a1a"/>
+  <g stroke="#e8b42a" stroke-width="2" fill="none">
+    <!-- Brake rotor -->
+    <circle cx="200" cy="150" r="80" stroke="#4a4a4a" stroke-width="3"/>
+    <circle cx="200" cy="150" r="70" stroke="#5a5a5a" stroke-width="2"/>
+    <circle cx="200" cy="150" r="60" stroke="#6a6a6a" stroke-width="1"/>
+
+    <!-- Drilled holes pattern -->
+    <g fill="#0a0a0a">
+      <circle cx="155" cy="100" r="3"/>
+      <circle cx="245" cy="100" r="3"/>
+      <circle cx="135" cy="150" r="3"/>
+      <circle cx="265" cy="150" r="3"/>
+      <circle cx="155" cy="200" r="3"/>
+      <circle cx="245" cy="200" r="3"/>
+    </g>
+
+    <!-- 6-piston caliper -->
+    <rect x="290" y="90" width="60" height="120" rx="8" fill="#e8b42a" opacity="0.9"/>
+    <rect x="300" y="100" width="12" height="100" fill="#c89010" rx="2"/>
+    <rect x="318" y="100" width="12" height="100" fill="#c89010" rx="2"/>
+    <rect x="336" y="100" width="12" height="100" fill="#c89010" rx="2"/>
+    <rect x="300" y="100" width="12" height="100" fill="#c89010" rx="2" style="opacity:0.3"/>
+    <rect x="318" y="100" width="12" height="100" fill="#c89010" rx="2" style="opacity:0.3"/>
+    <rect x="336" y="100" width="12" height="100" fill="#c89010" rx="2" style="opacity:0.3"/>
+
+    <!-- Carbon ceramic label -->
+    <text x="200" y="30" text-anchor="middle" fill="#e8b42a" font-size="16" font-weight="bold">Carbon Ceramic Brake</text>
+    <text x="200" y="270" text-anchor="middle" fill="#d4a017" font-size="12">15.7" rotor • 6-piston caliper • -24 lbs unsprung</text>
+  </g>
+</svg>

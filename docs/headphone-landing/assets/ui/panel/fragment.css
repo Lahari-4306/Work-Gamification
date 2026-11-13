@@ -1,0 +1,40 @@
+/* Panel fragment - base styles for panel containers */
+.ui-panel {
+  --p-h: 280px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.ui-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--p-border);
+}
+
+.ui-panel__title {
+  font-weight: 600;
+  color: var(--p-ink);
+  font-size: var(--t-body);
+}
+
+.ui-panel__body {
+  padding: var(--spacing-lg);
+  height: calc(100% - 56px);
+  overflow: auto;
+}
+
+.ui-panel__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-panel .stage {
+  position: absolute;
+  inset: 0;
+}
