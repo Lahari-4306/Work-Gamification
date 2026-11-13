@@ -1,16 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid" data-motion data-ground="sand">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="page-type" content="product">
+    <meta name="site-kind" content="tech">
     <link rel="stylesheet" href="assets/system.css">
     <link rel="stylesheet" href="assets/layout/layout.css">
     <link rel="stylesheet" href="assets/motion/motion.css">
-    <title>headphone-landing</title>
+    <title>AeroSound Pro — Premium Wireless Headphones for Audiophiles</title>
+    <meta name="description" content="Studio-grade sound. 40-hour battery. Active noise cancellation. Configure your AeroSound Pro.">
   </head>
   <body>
-    <div id="app"></div>
+    <section class="hero hero--split" id="hero" data-enter>
+      <div class="wrap">
+        <div class="hero-text grid hero-split">
+          <div class="hero-copy span-6">
+            <h1>AeroSound Pro — Wireless Headphones for Audiophiles</h1>
+            <p class="t-lead">40mm titanium drivers. 40-hour battery. Studio-grade ANC. Hear every detail the way artists intended.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#configure">Configure Yours</a>
+              <a class="btn btn--secondary" href="#specs">View Specifications</a>
+            </div>
+          </div>
+          <div class="hero-visual frame span-6 start-7">
+            <div class="product-render-frame" id="hero-render" data-product-color="black"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2>Features</h2>
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="wrap">
+        <h2>Specifications</h2>
+      </div>
+    </section>
+
+    <section class="section" id="configure">
+      <div class="wrap">
+        <h2>Configure</h2>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+      </div>
+    </section>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
