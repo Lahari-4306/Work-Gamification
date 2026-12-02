@@ -1,0 +1,55 @@
+node_modules
+backend/.venv
+backend/.pytest_cache
+dist
+.tmp
+.vite-temp
+.vite-tmp
+graphify-out
+
+# Sensitive credentials (local only, never committed)
+api_key.txt
+*api*keys*.txt
+*models*api*keys*.txt
+.env
+backend/.env
+
+# Unrelated projects / workspace folders
+bmw-landing/
+deepseek-landing/
+turning-torso-video/
+frappe_docker/
+vcpkg/
+brands/
+edit/
+assets/
+docs/headphone-landing/
+docs/planning/
+docs/superpowers/
+
+# Tooling & Editor config directories
+.agents/
+.claude/
+.codex/
+.playwright-cli/
+.playwright-mcp/
+.superpowers/
+.taste-skill/
+.impeccable/
+.mcp.json
+
+# Logs & build outputs
+dev.log
+gate-out.txt
+gate-out2.txt
+reel-defaults.json
+skills-lock.json
+it-reelsmaker.json
+
+# Old reports & duplicate alembic
+alembic/
+BATCH2_REMEDIATION_REPORT.md
+BATCH_4_REMEDIATION_REPORT.md
+FINAL_AUDIT_REPORT.md
+FINAL_DEPLOYMENT_READINESS_REPORT.md
+PROJECT_PROGRESS.md

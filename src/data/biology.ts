@@ -1,0 +1,358 @@
+// Core biological facts and educational content for BioVerse
+
+export interface BiologyFact {
+  id: string
+  title: string
+  description: string
+  category: 'general' | 'genetics' | 'cell' | 'human-body' | 'microbiology' | 'ecology' | 'evolution'
+  difficulty: 'beginner' | 'intermediate' | 'advanced'
+}
+
+export const HERO_FACTS: BiologyFact[] = [
+  {
+    id: 'hero-1',
+    title: 'DNA Length',
+    description: 'If you stretched out all the DNA in a single human cell, it would be about 2 meters long. With trillions of cells, your total DNA could reach the sun and back hundreds of times.',
+    category: 'genetics',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'hero-2',
+    title: 'Cellular Universe',
+    description: 'Your body contains approximately 37 trillion cells, each a microscopic world with billions of molecules working in perfect coordination.',
+    category: 'cell',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'hero-3',
+    title: 'Microbial Majority',
+    description: 'You have more bacterial cells in and on your body than human cells. Your microbiome weighs about 2 kg and is essential for digestion, immunity, and even mood.',
+    category: 'microbiology',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'hero-4',
+    title: 'Evolutionary Time',
+    description: 'Life has existed on Earth for at least 3.7 billion years. Humans have been around for only 0.004% of that time.',
+    category: 'evolution',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'hero-5',
+    title: 'Brain Connections',
+    description: 'The human brain has roughly 86 billion neurons forming over 100 trillion synapses—more connections than stars in the Milky Way.',
+    category: 'human-body',
+    difficulty: 'intermediate',
+  },
+]
+
+export const UNIVERSE_OBJECTS = [
+  {
+    id: 'dna',
+    name: 'DNA Double Helix',
+    description: 'The molecular blueprint of life. DNA stores genetic information in sequences of four nucleotide bases: adenine (A), thymine (T), guanine (G), and cytosine (C).',
+    category: 'genetics',
+    facts: [
+      'DNA was first identified in 1869 by Friedrich Miescher',
+      'The double helix structure was discovered in 1953 by Watson, Crick, Franklin, and Wilkins',
+      'Human DNA is 99.9% identical between individuals',
+      'Each cell contains about 3 billion base pairs',
+      'DNA replicates with extraordinary accuracy—fewer than 1 error per billion bases',
+    ],
+    functions: [
+      'Stores hereditary information',
+      'Provides instructions for protein synthesis',
+      'Enables inheritance across generations',
+      'Regulates gene expression',
+    ],
+    discoveries: [
+      '1953: Double helix structure (Nobel Prize 1962)',
+      '1977: DNA sequencing methods (Sanger, Gilbert)',
+      '2003: Human Genome Project completed',
+      '2012: CRISPR-Cas9 gene editing',
+    ],
+    relatedTopics: ['Genes', 'Chromosomes', 'Protein Synthesis', 'Genetic Engineering', 'Epigenetics'],
+  },
+  {
+    id: 'animal-cell',
+    name: 'Animal Cell',
+    description: 'The fundamental unit of animal life. Animal cells lack cell walls and chloroplasts but contain specialized organelles for energy production, protein synthesis, and waste processing.',
+    category: 'cell',
+    facts: [
+      'Typical size: 10–30 micrometers',
+      'No cell wall—only a flexible plasma membrane',
+      'Contains centrioles for cell division',
+      'Lysosomes act as the cell\'s recycling center',
+      'Mitochondria produce ATP through cellular respiration',
+    ],
+    functions: [
+      'Energy production (mitochondria)',
+      'Protein synthesis (ribosomes, ER, Golgi)',
+      'Waste processing (lysosomes)',
+      'Cell signaling and communication',
+      'Division and reproduction',
+    ],
+    discoveries: [
+      '1665: Robert Hooke coins "cell"',
+      '1839: Schleiden & Schwann propose cell theory',
+      '1950s: Electron microscopy reveals ultrastructure',
+      '1970s: Organelle functions elucidated',
+    ],
+    relatedTopics: ['Organelles', 'Cell Membrane', 'Cell Division', 'Plant Cell Comparison', 'Stem Cells'],
+  },
+  {
+    id: 'plant-cell',
+    name: 'Plant Cell',
+    description: 'Plant cells have rigid cell walls, chloroplasts for photosynthesis, and large central vacuoles. They can produce their own food using sunlight.',
+    category: 'cell',
+    facts: [
+      'Cell wall made of cellulose provides structural support',
+      'Chloroplasts contain chlorophyll for photosynthesis',
+      'Large central vacuole maintains turgor pressure',
+      'Plasmodesmata connect adjacent plant cells',
+      'Typical size: 10–100 micrometers (larger than animal cells)',
+    ],
+    functions: [
+      'Photosynthesis (chloroplasts)',
+      'Structural support (cell wall)',
+      'Storage (vacuole)',
+      'Transport between cells (plasmodesmata)',
+    ],
+    discoveries: [
+      '1665: Hooke observes cork cells',
+      '1880s: Chloroplasts identified as photosynthesis sites',
+      '1905: Term "photosynthesis" coined',
+      'Modern: C4 and CAM photosynthesis pathways discovered',
+    ],
+    relatedTopics: ['Photosynthesis', 'Cell Wall', 'Chloroplasts', 'Plant Tissues', 'Animal Cell Comparison'],
+  },
+  {
+    id: 'neuron',
+    name: 'Neuron',
+    description: 'Specialized cells that transmit electrical and chemical signals throughout the nervous system. Neurons are the longest cells in the body—some stretch over a meter.',
+    category: 'human-body',
+    facts: [
+      'Three main parts: dendrites, cell body, axon',
+      'Signals travel up to 120 m/s (432 km/h)',
+      'Synapses use neurotransmitters for communication',
+      'The brain has ~86 billion neurons',
+      'Neurogenesis occurs in specific brain regions throughout life',
+    ],
+    functions: [
+      'Receive signals (dendrites)',
+      'Process and integrate information',
+      'Transmit action potentials (axon)',
+      'Release neurotransmitters at synapses',
+    ],
+    discoveries: [
+      '1880s: Cajal\'s neuron doctrine',
+      '1952: Hodgkin & Huxley describe action potential',
+      '1970s: Synaptic transmission mechanisms',
+      'Modern: Optogenetics, connectomics',
+    ],
+    relatedTopics: ['Synapses', 'Neurotransmitters', 'Brain', 'Nervous System', 'Neuroplasticity'],
+  },
+  {
+    id: 'virus',
+    name: 'Virus',
+    description: 'Viruses are not cells—they are genetic material (DNA or RNA) wrapped in a protein coat. They must hijack host cells to replicate, existing at the boundary of life.',
+    category: 'microbiology',
+    facts: [
+      'Not considered living organisms by most definitions',
+      'Size range: 20–400 nanometers',
+      'Can have DNA or RNA genomes (single or double-stranded)',
+      'Capsid made of repeating protein units (capsomeres)',
+      'Some have lipid envelopes from host cell membranes',
+    ],
+    functions: [
+      'Attach to specific host cell receptors',
+      'Inject genetic material into host',
+      'Hijack host machinery for replication',
+      'Assemble new viral particles',
+      'Exit cell to infect others',
+    ],
+    discoveries: [
+      '1892: Ivanovsky discovers tobacco mosaic virus',
+      '1935: Wendell Stanley crystallizes TMV',
+      '1953: Hershey-Chase experiment confirms DNA as genetic material',
+      'Modern: mRNA vaccines, phage therapy',
+    ],
+    relatedTopics: ['Bacteriophages', 'Viral Replication', 'Immune Response', 'Vaccines', 'CRISPR Origins'],
+  },
+  {
+    id: 'heart',
+    name: 'Human Heart',
+    description: 'A muscular pump that circulates blood throughout the body. The heart beats ~100,000 times per day, pumping ~7,500 liters of blood through ~100,000 km of blood vessels.',
+    category: 'human-body',
+    facts: [
+      'Four chambers: two atria, two ventricles',
+      'Right side pumps to lungs, left side to body',
+      'Electrical conduction system coordinates beats',
+      'Coronary arteries supply the heart muscle itself',
+      'Heart valves ensure one-way flow',
+    ],
+    functions: [
+      'Pump deoxygenated blood to lungs',
+      'Pump oxygenated blood to body',
+      'Maintain blood pressure',
+      'Respond to body\'s oxygen demands',
+    ],
+    discoveries: [
+      '1628: Harvey describes blood circulation',
+      '1903: Einthoven invents ECG',
+      '1958: First successful heart transplant (Barnard, 1967)',
+      'Modern: Artificial hearts, stem cell therapy',
+    ],
+    relatedTopics: ['Circulatory System', 'Blood Vessels', 'ECG', 'Heart Disease', 'Cardiac Cycle'],
+  },
+  {
+    id: 'molecules',
+    name: 'Biological Molecules',
+    description: 'Life is built from four major classes of macromolecules: proteins, nucleic acids, carbohydrates, and lipids. Each has unique structures and functions.',
+    category: 'general',
+    facts: [
+      'Proteins: 20 amino acids in countless combinations',
+      'Nucleic acids: DNA and RNA store and transmit information',
+      'Carbohydrates: energy storage and structural roles',
+      'Lipids: membranes, signaling, energy storage',
+      'Water makes up 60–70% of cell mass',
+    ],
+    functions: [
+      'Proteins: enzymes, structure, transport, signaling',
+      'DNA/RNA: genetic information storage and expression',
+      'Carbs: quick energy (glucose), storage (glycogen), structure (cellulose)',
+      'Lipids: membranes, hormones, insulation',
+    ],
+    discoveries: [
+      '1830s: Proteins recognized as distinct class',
+      '1950s: Protein sequencing (Sanger), DNA structure',
+      '1970s: Recombinant DNA technology',
+      'Modern: Proteomics, metabolomics, synthetic biology',
+    ],
+    relatedTopics: ['Proteins', 'Enzymes', 'Metabolism', 'Biochemistry', 'Molecular Biology'],
+  },
+  {
+    id: 'ecosystem',
+    name: 'Ecosystem',
+    description: 'A community of living organisms interacting with their physical environment. Energy flows through food webs while nutrients cycle continuously.',
+    category: 'ecology',
+    facts: [
+      'Producers (plants) capture solar energy',
+      'Consumers eat producers or other consumers',
+      'Decomposers recycle nutrients back to environment',
+      'Only ~10% energy transfers between trophic levels',
+      'Biodiversity increases ecosystem stability',
+    ],
+    functions: [
+      'Energy flow (sun → producers → consumers)',
+      'Nutrient cycling (carbon, nitrogen, phosphorus)',
+      'Population regulation',
+      'Habitat provision',
+    ],
+    discoveries: [
+      '1935: Tansley coins "ecosystem"',
+      '1942: Lindeman\'s trophic dynamics',
+      '1970s: Gaia hypothesis (Lovelock)',
+      'Modern: Climate change impacts, restoration ecology',
+    ],
+    relatedTopics: ['Food Webs', 'Biomes', 'Biodiversity', 'Climate Change', 'Conservation'],
+  },
+]
+
+export const KNOWLEDGE_CARDS = [
+  {
+    id: 'fact-1',
+    title: 'Your Body\'s Atomic Heritage',
+    description: 'The carbon in your breath right now was forged in dying stars billions of years ago. Every atom in your body (except hydrogen) was created in stellar nucleosynthesis.',
+    category: 'general',
+    icon: 'sparkles',
+  },
+  {
+    id: 'fact-2',
+    title: 'The Immortal Cell Line',
+    description: 'HeLa cells, taken from Henrietta Lacks in 1951 without her knowledge, were the first human cells to grow continuously in culture. They\'ve contributed to polio vaccine, cancer research, IVF, and COVID-19 vaccines.',
+    category: 'cell',
+    icon: 'microscope',
+  },
+  {
+    id: 'fact-3',
+    title: 'DNA Data Storage',
+    description: 'One gram of DNA can theoretically store 215 petabytes (215 million gigabytes) of data. All the world\'s data could fit in a spoonful of DNA.',
+    category: 'genetics',
+    icon: 'dna',
+  },
+  {
+    id: 'fact-4',
+    title: 'The Vagus Nerve Highway',
+    description: 'Your vagus nerve connects your brain to your heart, lungs, and digestive tract. It carries 80% of its signals FROM body TO brain—your gut literally "tells" your brain how you feel.',
+    category: 'human-body',
+    icon: 'brain',
+  },
+  {
+    id: 'fact-5',
+    title: 'Bacterial Communication',
+    description: 'Bacteria "talk" using chemical signals called quorum sensing. They coordinate behaviors like biofilm formation, virulence, and bioluminescence based on population density.',
+    category: 'microbiology',
+    icon: 'bug',
+  },
+  {
+    id: 'fact-6',
+    title: 'Living Fossils',
+    description: 'Coelacanths, horseshoe crabs, and ginkgo trees have remained virtually unchanged for hundreds of millions of years. They\'re not "primitive"—they\'re exquisitely adapted survivors.',
+    category: 'evolution',
+    icon: 'globe',
+  },
+  {
+    id: 'fact-7',
+    title: 'Wood Wide Web',
+    description: 'Trees in forests are connected by underground fungal networks (mycorrhizae). They share nutrients, warn neighbors of insect attacks, and support seedlings—forest as superorganism.',
+    category: 'ecology',
+    icon: 'leaf',
+  },
+  {
+    id: 'fact-8',
+    title: 'Epigenetic Inheritance',
+    description: 'Your grandmother\'s diet, stress, and environment may have left molecular marks on her DNA that were passed down to you—without changing the DNA sequence itself.',
+    category: 'genetics',
+    icon: 'dna',
+  },
+  {
+    id: 'fact-9',
+    title: 'Mitochondrial Eve',
+    description: 'All living humans share a common maternal ancestor who lived in Africa ~150,000–200,000 years ago. We trace this through mitochondrial DNA, inherited only from mothers.',
+    category: 'evolution',
+    icon: 'globe',
+  },
+  {
+    id: 'fact-10',
+    title: 'The Blood-Brain Barrier',
+    description: 'A highly selective border of endothelial cells protects your brain from toxins and pathogens while allowing essential nutrients through. It\'s so effective it also blocks many medicines.',
+    category: 'human-body',
+    icon: 'brain',
+  },
+  {
+    id: 'fact-11',
+    title: 'CRISPR\'s Natural Purpose',
+    description: 'CRISPR-Cas9 is originally a bacterial immune system. Bacteria store snippets of viral DNA to recognize and destroy future infections—humanity borrowed nature\'s antivirus.',
+    category: 'microbiology',
+    icon: 'bug',
+  },
+  {
+    id: 'fact-12',
+    title: 'Oxygen\'s Toxic Origins',
+    description: 'Oxygen was a deadly poison to early anaerobic life. The Great Oxidation Event ~2.4 billion years ago, caused by photosynthetic cyanobacteria, triggered a mass extinction but enabled complex life.',
+    category: 'evolution',
+    icon: 'globe',
+  },
+]
+
+export const SCIENTIFIC_SOURCES = [
+  'Alberts et al., "Molecular Biology of the Cell" (6th ed.)',
+  'Campbell & Reece, "Biology" (11th ed.)',
+  'Khan Academy Biology',
+  'Nature Education Scitable',
+  'NIH National Human Genome Research Institute',
+  'Howard Hughes Medical Institute BioInteractive',
+  'Cell Press Reviews',
+  'Annual Reviews of Biology',
+]

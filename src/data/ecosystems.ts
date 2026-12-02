@@ -1,0 +1,358 @@
+// Ecosystem and biodiversity data
+
+export interface EcosystemData {
+  id: string
+  name: string
+  description: string
+  biome: string
+  climate: string
+  location: string[]
+  keySpecies: string[]
+  foodWeb: { producer: string[]; primaryConsumer: string[]; secondaryConsumer: string[]; tertiaryConsumer: string[]; decomposer: string[] }
+  threats: string[]
+  conservationStatus: string
+  facts: string[]
+  color: number
+}
+
+export const ECOSYSTEMS: EcosystemData[] = [
+  {
+    id: 'tropical-rainforest',
+    name: 'Tropical Rainforest',
+    description: 'The most biodiverse terrestrial ecosystem. Warm, wet, and stable climate year-round supports incredible species richness in complex vertical layers.',
+    biome: 'Tropical Moist Forest',
+    climate: 'Hot and humid (25–30°C), 2000–10000 mm rain/year, no dry season',
+    location: ['Amazon Basin', 'Congo Basin', 'Southeast Asia', 'Central America'],
+    keySpecies: [
+      'Jaguar', 'Harpy Eagle', 'Poison Dart Frog', 'Sloth',
+      'Kapok Tree', 'Orchids', 'Bromeliads', 'Leafcutter Ants',
+      'Howler Monkey', 'Toucan', 'Morpho Butterfly',
+    ],
+    foodWeb: {
+      producer: ['Trees (kapok, fig)', 'Epiphytes', 'Lianas', 'Understory plants'],
+      primaryConsumer: ['Insects (caterpillars, beetles)', 'Monkeys', 'Birds', 'Bats', 'Tapirs'],
+      secondaryConsumer: ['Snakes', 'Raptors', 'Wild cats (ocelot)', 'Frogs', 'Spiders'],
+      tertiaryConsumer: ['Jaguar', 'Harpy Eagle', 'Anaconda', 'Caiman'],
+      decomposer: ['Fungi', 'Bacteria', 'Termites', 'Earthworms', 'Dung beetles'],
+    },
+    threats: [
+      'Deforestation (logging, cattle, soy, palm oil)',
+      'Climate change (drought, fire)',
+      'Illegal wildlife trade',
+      'Mining and oil extraction',
+      'Road fragmentation',
+    ],
+    conservationStatus: 'Critical — ~17% Amazon lost, 137 species/day estimated extinction',
+    facts: [
+      'Cover <6% of Earth\'s land but hold >50% of species',
+      'Canopy: 30–45m; emergent trees reach 60m+',
+      'One hectare may contain 400+ tree species',
+      'Nutrient cycling rapid; most nutrients in biomass, not soil',
+      'Produce 20% of world\'s oxygen; "Lungs of Earth"',
+    ],
+    color: 0x22c55e,
+  },
+  {
+    id: 'coral-reef',
+    name: 'Coral Reef',
+    description: 'Rainforests of the sea. Built by coral polyps in symbiosis with zooxanthellae algae. Highest marine biodiversity per unit area.',
+    biome: 'Marine: Coral Reef',
+    climate: 'Warm, shallow, clear tropical waters (23–29°C), high light',
+    location: ['Great Barrier Reef', 'Coral Triangle', 'Red Sea', 'Caribbean', 'Maldives'],
+    keySpecies: [
+      'Hard Corals (Acropora, Porites)', 'Clownfish', 'Parrotfish',
+      'Sea Turtles', 'Reef Sharks', 'Manta Rays',
+      'Giant Clams', 'Nudibranchs', 'Octopus',
+    ],
+    foodWeb: {
+      producer: ['Zooxanthellae (symbiotic algae)', 'Phytoplankton', 'Seagrasses', 'Macroalgae'],
+      primaryConsumer: ['Parrotfish', 'Surgeonfish', 'Sea urchins', 'Zooplankton', 'Coral polyps (filter)'],
+      secondaryConsumer: ['Groupers', 'Snappers', 'Triggerfish', 'Moray eels', 'Cuttlefish'],
+      tertiaryConsumer: ['Sharks (reef, tiger)', 'Barracuda', 'Large groupers', 'Tuna'],
+      decomposer: ['Bacteria', 'Sponges', 'Sea cucumbers', 'Crustaceans', 'Worms'],
+    },
+    threats: [
+      'Ocean warming (coral bleaching)',
+      'Ocean acidification (reduced calcification)',
+      'Overfishing and destructive fishing',
+      'Pollution (nutrients, plastics, sediment)',
+      'Crown-of-thorns starfish outbreaks',
+    ],
+    conservationStatus: 'Critical — 50% lost since 1950s, 90% at risk by 2050',
+    facts: [
+      'Cover <0.1% of ocean floor but support 25% of marine species',
+      'Great Barrier Reef: 2,300 km, visible from space',
+      'Corals are animals (cnidarians) with symbiotic algae',
+      'Reef building: calcium carbonate skeletons over millennia',
+      'Economic value: $375B/year (tourism, fisheries, protection)',
+    ],
+    color: 0x06b6d4,
+  },
+  {
+    id: 'temperate-forest',
+    name: 'Temperate Deciduous Forest',
+    description: 'Four-season forests with trees that lose leaves in winter. Rich soil, moderate climate. Home to diverse mammals, birds, and understory plants.',
+    biome: 'Temperate Broadleaf Forest',
+    climate: 'Four seasons (-10 to 30°C), 750–1500 mm rain/year evenly distributed',
+    location: ['Eastern North America', 'Western Europe', 'East Asia', 'Southern Chile'],
+    keySpecies: [
+      'White-tailed Deer', 'Black Bear', 'Red Fox', 'Owl',
+      'Oak', 'Maple', 'Beech', 'Hickory',
+      'Salamanders', 'Woodpeckers', 'Wild Turkey',
+    ],
+    foodWeb: {
+      producer: ['Oak, maple, beech', 'Understory shrubs', 'Wildflowers', 'Ferns', 'Mosses'],
+      primaryConsumer: ['Deer', 'Squirrels', 'Caterpillars', 'Mice', 'Turkey'],
+      secondaryConsumer: ['Foxes', 'Hawks', 'Snakes', 'Raccoons', 'Bobcats'],
+      tertiaryConsumer: ['Bears', 'Wolves', 'Cougars', 'Golden Eagles'],
+      decomposer: ['Fungi (mycorrhizal)', 'Bacteria', 'Earthworms', 'Millipedes', 'Springtails'],
+    },
+    threats: [
+      'Fragmentation (roads, development)',
+      'Invasive species (emerald ash borer, garlic mustard)',
+      'Climate change (shifted ranges, pests)',
+      'Overbrowsing by deer (no predators)',
+      'Acid rain (historical, recovering)',
+    ],
+    conservationStatus: 'Vulnerable — heavily fragmented, <1% old-growth remains in East',
+    facts: [
+      'Leaf litter creates rich humus soil (10+ cm deep)',
+      'Mast years: synchronized seed production (oaks, beeches)',
+      'Spring ephemerals: flowers bloom before canopy closes',
+      'Mycorrhizal networks connect trees (Wood Wide Web)',
+      'Fall colors: chlorophyll breaks down, revealing carotenoids/anthocyanins',
+    ],
+    color: 0x84cc16,
+  },
+  {
+    id: 'grassland',
+    name: 'Grassland / Savanna',
+    description: 'Vast open landscapes dominated by grasses. Fire and grazing maintain grassland; without them, forests would encroach. High herbivore biomass.',
+    biome: 'Temperate Grassland / Tropical Savanna',
+    climate: 'Seasonal drought, fire; 250–750 mm rain; hot summers, cold winters (temperate)',
+    location: ['North American Prairies', 'African Savanna', 'Eurasian Steppe', 'Pampas (SA)', 'Veld (SAfrica)'],
+    keySpecies: [
+      'Bison', 'Pronghorn', 'Prairie Dog', 'Meadowlark',
+      'Big Bluestem', 'Switchgrass', 'Coneflower',
+      'Lion', 'Wildebeest', 'Zebra', 'Acacia (savanna)',
+    ],
+    foodWeb: {
+      producer: ['Grasses (C4 dominant)', 'Forbs (wildflowers)', 'Sedges', 'Shrubs (savanna)'],
+      primaryConsumer: ['Bison', 'Antelope', 'Grasshoppers', 'Prairie dogs', 'Rabbits'],
+      secondaryConsumer: ['Coyotes', 'Badgers', 'Hawks', 'Snakes', 'Cheetahs (savanna)'],
+      tertiaryConsumer: ['Wolves', 'Eagles', 'Lions', 'Hyenas (savanna)'],
+      decomposer: ['Dung beetles', 'Fungi', 'Bacteria', 'Vultures (scavengers)'],
+    },
+    threats: [
+      'Conversion to agriculture (corn, wheat, soy)',
+      'Overgrazing by livestock',
+      'Fire suppression (woody encroachment)',
+      'Invasive grasses (cheatgrass)',
+      'Climate change (desertification)',
+    ],
+    conservationStatus: 'Endangered — >90% tallgrass prairie lost, most threatened biome',
+    facts: [
+      'Root systems: 90% of biomass underground (up to 3m deep)',
+      'Fire-adapted: grasses grow from base, not tips',
+      'Prairie dogs: keystone engineers (burrows, grazing lawns)',
+      'Bison: 30–60 million historically; <1,000 by 1890',
+      'Grasslands store 30% of terrestrial carbon (mostly soil)',
+    ],
+    color: 0xeab308,
+  },
+  {
+    id: 'desert',
+    name: 'Desert',
+    description: 'Arid landscapes with <250 mm rain/year. Extreme temperatures, scarce water. Life adapted for water conservation and heat tolerance.',
+    biome: 'Desert / Xeric Shrubland',
+    climate: 'Hot days (45°C+), cold nights; <250 mm rain; high evaporation',
+    location: ['Sahara', 'Sonoran', 'Atacama', 'Gobi', 'Australian Outback', 'Namib'],
+    keySpecies: [
+      'Saguaro Cactus', 'Kangaroo Rat', 'Roadrunner', 'Gila Monster',
+      'Camel', 'Fennec Fox', 'Scorpion', 'Sidewinder',
+      'Joshua Tree', 'Creosote Bush',
+    ],
+    foodWeb: {
+      producer: ['Cacti', 'Succulents', 'Creosote', 'Annual wildflowers (superbloom)', 'Cryptobiotic crusts'],
+      primaryConsumer: ['Kangaroo rats', 'Jackrabbits', 'Insects', 'Tortoises', 'Antelope squirrels'],
+      secondaryConsumer: ['Coyotes', 'Hawks', 'Owls', 'Snakes', 'Foxes'],
+      tertiaryConsumer: ['Golden Eagles', 'Mountain Lions', 'Bobcats'],
+      decomposer: ['Bacteria', 'Fungi (slow)', 'Termites', 'Ants', 'Beetles'],
+    },
+    threats: [
+      'Climate change (increased aridity)',
+      'Off-road vehicles (crust destruction)',
+      'Invasive species (buffelgrass, tamarisk)',
+      'Groundwater pumping',
+      'Solar/wind development (habitat loss)',
+    ],
+    conservationStatus: 'Vulnerable — fragile soils, slow recovery, expanding with climate change',
+    facts: [
+      'Not all deserts are hot: Antarctica is largest desert',
+      'Cryptobiotic crusts: living soil (cyanobacteria, lichens, mosses)',
+      'Superblooms: rare rain triggers mass flowering',
+      'Kangaroo rat: never drinks water (metabolic water from seeds)',
+      'Saguaro: 70+ years to first arm, lives 150–200 years',
+    ],
+    color: 0xf97316,
+  },
+  {
+    id: 'tundra',
+    name: 'Arctic / Alpine Tundra',
+    description: 'Treeless polar and high-mountain regions. Permafrost, short growing season, low diversity but high abundance of specialized species.',
+    biome: 'Tundra',
+    climate: 'Long cold winters, short cool summers; <150 mm precip; permafrost',
+    location: ['Arctic (Alaska, Canada, Greenland, Siberia)', 'High mountains worldwide (alpine)'],
+    keySpecies: [
+      'Caribou/Reindeer', 'Musk Ox', 'Arctic Fox', 'Snowy Owl',
+      'Lemmings', 'Ptarmigan', 'Arctic Poppy', 'Moss Campion',
+      'Lichens', 'Sphagnum Moss',
+    ],
+    foodWeb: {
+      producer: ['Mosses', 'Lichens (reindeer moss)', 'Sedges', 'Grasses', 'Dwarf shrubs', 'Cushion plants'],
+      primaryConsumer: ['Lemmings', 'Voles', 'Caribou', 'Ptarmigan', 'Arctic hares'],
+      secondaryConsumer: ['Arctic foxes', 'Snowy owls', 'Ermines', 'Jaegers', 'Rough-legged hawks'],
+      tertiaryConsumer: ['Polar bears (coastal)', 'Wolves', 'Gyrfalcons', 'Wolverines'],
+      decomposer: ['Bacteria', 'Fungi (cold-adapted)', 'Slow decomposition'],
+    },
+    threats: [
+      'Climate change (warming 2–4x global average)',
+      'Permafrost thaw (carbon release, ground collapse)',
+      'Oil/gas development',
+      'Invasive species (red fox displacing arctic fox)',
+      'Overgrazing (reindeer herding)',
+    ],
+    conservationStatus: 'Critical — fastest warming biome, permafrost carbon feedback',
+    facts: [
+      'Permafrost stores 1,500 Gt carbon (2x atmosphere)',
+      'Growing season: 50–60 days; 24-hr daylight in summer',
+      'Lemming cycles drive predator populations (3–5 yr)',
+      'Caribou migrate 5,000 km/year (longest land migration)',
+      'Alpine tundra: same ecology at high elevation worldwide',
+    ],
+    color: 0x6366f1,
+  },
+  {
+    id: 'wetland',
+    name: 'Wetland / Marsh',
+    description: 'Water-saturated lands: marshes, swamps, bogs, fens. Among most productive ecosystems. Filter water, buffer floods, store carbon.',
+    biome: 'Freshwater Wetland',
+    climate: 'Variable; standing water or saturated soil seasonally/permanently',
+    location: ['Everglades', 'Pantanal', 'Okavango Delta', 'Sundarbans', 'Great Lakes coastal'],
+    keySpecies: [
+      'Alligator', 'Heron', 'Beaver', 'Dragonfly',
+      'Cattail', 'Water Lily', 'Sphagnum (bog)',
+      'Salamander', 'Muskrat', 'Pickerel Frog',
+    ],
+    foodWeb: {
+      producer: ['Cattails', 'Sedges', 'Water lilies', 'Phytoplankton', 'Duckweed', 'Sphagnum'],
+      primaryConsumer: ['Tadpoles', 'Snails', 'Insects', 'Muskrats', 'Geese', 'Manatees'],
+      secondaryConsumer: ['Frogs', 'Fish', 'Dragonfly nymphs', 'Turtles', 'Snakes', 'Raccoons'],
+      tertiaryConsumer: ['Herons', 'Alligators', 'Otters', 'Bald Eagles', 'Bobcats'],
+      decomposer: ['Bacteria (anaerobic)', 'Fungi', 'Crayfish', 'Worms', 'Midge larvae'],
+    },
+    threats: [
+      'Drainage for agriculture/development',
+      'Pollution (nutrient runoff → eutrophication)',
+      'Invasive species (nutria, phragmites, python)',
+      'Climate change (sea level rise, drought)',
+      'Dams altering hydrology',
+    ],
+    conservationStatus: 'Critical — 87% lost since 1700s, 3x faster than forests',
+    facts: [
+      'Wetlands filter 60–90% of pollutants from water',
+      'Peatlands: 3% land but store 30% soil carbon',
+      'Everglades: "River of Grass" — slow sheet flow',
+      'Beavers: ecosystem engineers creating wetlands',
+      'Ramsar Convention: 2,400+ protected wetland sites',
+    ],
+    color: 0x0ea5e9,
+  },
+  {
+    id: 'kelp-forest',
+    name: 'Kelp Forest',
+    description: 'Underwater forests of giant brown algae (kelp). Cool, nutrient-rich waters. High productivity, complex 3D habitat. Otters as keystone predators.',
+    biome: 'Marine: Kelp Forest',
+    climate: 'Cool temperate (5–20°C), nutrient-rich upwelling, rocky substrate',
+    location: ['California', 'Chile', 'South Africa', 'Australia', 'New Zealand', 'Norway'],
+    keySpecies: [
+      'Giant Kelp (Macrocystis)', 'Sea Otter', 'Sea Urchin',
+      'Garibaldi', 'Rockfish', 'Abalone',
+      'Harbor Seal', 'Leopard Shark',
+    ],
+    foodWeb: {
+      producer: ['Giant kelp', 'Bull kelp', 'Understory algae', 'Phytoplankton'],
+      primaryConsumer: ['Sea urchins', 'Abalone', 'Snails', 'Chitons', 'Sea hares', 'Fish'],
+      secondaryConsumer: ['Sea otters', 'Sheephead', 'Lobsters', 'Crabs', 'Octopus'],
+      tertiaryConsumer: ['Great white sharks', 'Orcas', 'Sea lions', 'Harbor seals'],
+      decomposer: ['Bacteria', 'Sea cucumbers', 'Brittle stars', 'Worms', 'Isopods'],
+    },
+    threats: [
+      'Sea urchin overgrazing (otter loss)',
+      'Marine heatwaves (kelp die-off)',
+      'Pollution and sedimentation',
+      'Overfishing (trophic cascades)',
+      'Invasive species (Sargassum, bryozoans)',
+    ],
+    conservationStatus: 'Endangered — 80–90% lost in some regions (CA, Australia)',
+    facts: [
+      'Giant kelp: grows 30–60 cm/day (fastest plant growth)',
+      'Sea otters: keystone species — eat urchins, save kelp',
+      'Kelp forests sequester 200M tons CO₂/year globally',
+      '3D structure: canopy, mid-story, holdfast zones',
+      'Holdfasts (anchors) host 100+ invertebrate species',
+    ],
+    color: 0x22c55e,
+  },
+]
+
+export const FOOD_CHAIN_EXAMPLES = [
+  {
+    ecosystem: 'Tropical Rainforest',
+    chain: ['Figs/Leaves → Howler Monkey → Harpy Eagle → Decomposers'],
+    description: 'Classic tropical chain with fruit-eating primates and apex raptor.',
+  },
+  {
+    ecosystem: 'Coral Reef',
+    chain: ['Phytoplankton → Zooplankton → Coral Polyps → Parrotfish → Reef Shark → Bacteria'],
+    description: 'Coral both producer (symbiotic algae) and consumer (filter feeding).',
+  },
+  {
+    ecosystem: 'Grassland',
+    chain: ['Grass → Grasshopper → Mouse → Snake → Hawk → Decomposers'],
+    description: 'Simple linear chain; real webs have many cross-connections.',
+  },
+  {
+    ecosystem: 'Arctic Tundra',
+    chain: ['Lichen → Lemming → Snowy Owl → Arctic Fox → Decomposers'],
+    description: 'Low diversity; lemming cycles drive entire predator populations.',
+  },
+  {
+    ecosystem: 'Kelp Forest',
+    chain: ['Kelp → Urchin → Sea Otter → Orca → Decomposers'],
+    description: 'Keystone predator (otter) maintains entire ecosystem structure.',
+  },
+]
+
+export const BIODIVERSITY_HOTSPOTS = [
+  { name: 'Tropical Andes', species: 30000, endemics: 15000, threat: 'High' },
+  { name: 'Mesoamerica', species: 17000, endemics: 2900, threat: 'High' },
+  { name: 'Caribbean', species: 12000, endemics: 7000, threat: 'Critical' },
+  { name: 'Atlantic Forest', species: 20000, endemics: 8000, threat: 'Critical' },
+  { name: 'Cerrado', species: 10000, endemics: 4400, threat: 'High' },
+  { name: 'Chilean Winter Rainfall', species: 3800, endemics: 1900, threat: 'High' },
+  { name: 'California Floristic', species: 3500, endemics: 2100, threat: 'Critical' },
+  { name: 'Mediterranean Basin', species: 22500, endemics: 11700, threat: 'Critical' },
+  { name: 'Cape Floristic', species: 9000, endemics: 6200, threat: 'High' },
+  { name: 'Sundaland', species: 25000, endemics: 15000, threat: 'Critical' },
+  { name: 'Wallacea', species: 10000, endemics: 1500, threat: 'High' },
+  { name: 'Philippines', species: 9000, endemics: 6000, threat: 'Critical' },
+  { name: 'Indo-Burma', species: 13500, endemics: 7000, threat: 'Critical' },
+  { name: 'Western Ghats', species: 5000, endemics: 2200, threat: 'High' },
+  { name: 'Madagascar', species: 12000, endemics: 11000, threat: 'Critical' },
+  { name: 'Eastern Afromontane', species: 7600, endemics: 2300, threat: 'High' },
+  { name: 'Coastal Forests E. Africa', species: 4000, endemics: 1750, threat: 'Critical' },
+  { name: 'Guinean Forests', species: 9000, endemics: 1800, threat: 'Critical' },
+  { name: 'Horn of Africa', species: 5000, endemics: 2700, threat: 'High' },
+  { name: 'Maputaland-Pondoland', species: 8100, endemics: 1900, threat: 'High' },
+]
