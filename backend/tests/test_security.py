@@ -586,8 +586,58 @@ class TestDashboardRoleBehavior:
 
 
 # ---------------------------------------------------------------------------
-# Token hashing tests
+# DATABASE_URL driver normalization tests
 # ---------------------------------------------------------------------------
+
+
+class TestDatabaseUrlNormalization:
+    """Test that DATABASE_URL is normalized to postgresql+asyncpg://."""
+
+    @classmethod
+    def _call_validator(cls, url: str) -> str:
+        from app.core.config import Settings
+        return Settings._normalize_database_url.__func__(Settings, url)
+
+    def test_postgresql_plus_psycopg_normalized(self):
+        result = self._call_validator("postgresql+psycopg://user:pass@host:5432/db")
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_postgresql_plus_psycopg2_normalized(self):
+        result = self._call_validator("postgresql+psycopg2://user:pass@host:5432/db")
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_postgresql_normalized(self):
+        result = self._call_validator("postgresql://user:pass@host:5432/db")
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_postgres_normalized(self):
+        result = self._call_validator("postgres://user:pass@host:5432/db")
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_asyncpg_unchanged(self):
+        result = self._call_validator("postgresql+asyncpg://user:pass@host:5432/db")
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_credentials_and_query_preserved(self):
+        result = self._call_validator(
+            "postgresql+psycopg://user:pass@host:5432/db?sslmode=require"
+        )
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_sslmode_stripped_preserves_other_params(self):
+        result = self._call_validator(
+            "postgresql+psycopg://user:pass@host:5432/db?sslmode=require&connect_timeout=10"
+        )
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db?connect_timeout=10"
+
+    def test_no_sslmode_unchanged(self):
+        result = self._call_validator("postgresql+asyncpg://user:pass@host:5432/db")
+        assert result == "postgresql+asyncpg://user:pass@host:5432/db"
+
+    def test_normalized_url_uses_asyncpg_dialect(self):
+        result = self._call_validator("postgresql+psycopg://user:pass@host:5432/db")
+        assert result.startswith("postgresql+asyncpg://")
+        assert "psycopg" not in result.split("://")[0]
 
 class TestTokenHashing:
     """Test token hashing utilities."""

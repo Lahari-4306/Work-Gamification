@@ -16,9 +16,11 @@ pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
 
 def _get_jwt_keys():
-    """Get JWT signing keys - use RS256 if configured, otherwise HS256 fallback."""
+    """Get JWT signing keys - RS256 is required in production."""
     if settings.JWT_PRIVATE_KEY and settings.JWT_PUBLIC_KEY:
         return settings.JWT_PRIVATE_KEY, settings.JWT_PUBLIC_KEY, "RS256"
+    if settings.ENVIRONMENT == "production":
+        raise RuntimeError("JWT_PRIVATE_KEY and JWT_PUBLIC_KEY are required in production")
     return settings.SECRET_KEY, settings.SECRET_KEY, "HS256"
 
 
