@@ -21,6 +21,7 @@ Tests:
 
 import asyncio
 import os
+import uuid
 import subprocess
 import sys
 
@@ -67,7 +68,7 @@ async def insert_and_read_metadata(database_url: str) -> None:
             INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, metadata_json, ip_address)
             VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6)
             """,
-            None,
+            uuid.uuid4(),
             "register",
             "user",
             None,
@@ -77,8 +78,9 @@ async def insert_and_read_metadata(database_url: str) -> None:
         await conn.execute(
             """
             INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, metadata_json, ip_address)
-            VALUES (gen_random_uuid(), NULL, $1, $2, NULL, NULL, $3)
+            VALUES (gen_random_uuid(), $1, $2, $3, NULL, NULL, $4)
             """,
+            uuid.uuid4(),
             "login_failed",
             "user",
             "127.0.0.1",
