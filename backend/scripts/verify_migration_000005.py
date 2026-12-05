@@ -21,7 +21,6 @@ Tests:
 
 import asyncio
 import os
-import uuid
 import subprocess
 import sys
 
@@ -63,12 +62,13 @@ async def column_type(database_url: str, table: str, column: str) -> str:
 async def insert_and_read_metadata(database_url: str) -> None:
     conn = await asyncpg.connect(database_url)
     try:
+        user_id = await conn.fetchval("INSERT INTO users (id, email, password_hash, role) VALUES (gen_random_uuid(), $1, $2, $3) RETURNING id", "verify@example.com", "hash", "participant")
         await conn.execute(
             """
             INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, metadata_json, ip_address)
             VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6)
             """,
-            uuid.uuid4(),
+            user_id,
             "register",
             "user",
             None,
@@ -80,7 +80,7 @@ async def insert_and_read_metadata(database_url: str) -> None:
             INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, metadata_json, ip_address)
             VALUES (gen_random_uuid(), $1, $2, $3, NULL, NULL, $4)
             """,
-            uuid.uuid4(),
+            user_id,
             "login_failed",
             "user",
             "127.0.0.1",
@@ -164,8 +164,7 @@ def main() -> None:
     print("=== Insert audit record with dictionary metadata ===")
     asyncio.run(insert_and_read_metadata(database_url))
 
-    print("=== Downgrade to 000000000004 ===")
-    run_alembic([sys.executable, "-m", "alembic", "downgrade", "000000000004"])
+    print("=== Downgrade to 000000000004 ===")    run_alembic([sys.executable, "-m", "alembic", "downgrade", "000000000004"])
 
     print("=== Alembic current after downgrade ===")
     run_alembic([sys.executable, "-m", "alembic", "current"])
