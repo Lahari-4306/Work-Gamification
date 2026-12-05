@@ -56,7 +56,7 @@ jobs:
           import os
           import sys
 
-          url = f"postgresql+asyncpg://{os.environ['PGUSER']}:{os.environ['PGPASSWORD']}@{os.environ['PGHOST']}:{os.environ['PGPORT']}/{os.environ['PGDATABASE']}"
+          url = f"postgresql://{os.environ['PGUSER']}:{os.environ['PGPASSWORD']}@{os.environ['PGHOST']}:{os.environ['PGPORT']}/{os.environ['PGDATABASE']}"
 
           async def wait_for_postgres():
             for attempt in range(1, 61):

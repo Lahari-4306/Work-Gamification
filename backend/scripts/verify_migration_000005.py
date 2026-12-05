@@ -128,6 +128,9 @@ def run_alembic(command: list[str]) -> None:
 
 def main() -> None:
     database_url = os.environ["DATABASE_URL"]
+    # asyncpg expects "postgresql://" scheme, not SQLAlchemy's "postgresql+asyncpg://".
+    if database_url.startswith("postgresql+asyncpg://"):
+        database_url = "postgresql://" + database_url[len("postgresql+asyncpg://"):]
     asyncio.run(wait_for_postgres(database_url))
 
     print("=== Alembic heads ===")
