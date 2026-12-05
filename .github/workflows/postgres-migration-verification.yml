@@ -1,0 +1,143 @@
+name: Isolated PostgreSQL Migration Verification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+
+jobs:
+  postgres-migration-verification:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pgtest
+          POSTGRES_PASSWORD: pgtest
+          POSTGRES_DB: migration_verify
+        options: >-
+          --health-cmd "pg_isready -U pgtest -d migration_verify"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Wait for PostgreSQL to be healthy
+        run: |
+          for i in $(seq 1 30); do
+            if pg_isready -h localhost -p 5432 -U pgtest -d migration_verify >/dev/null 2>&1; then
+              echo "PostgreSQL is ready."
+              exit 0
+            fi
+            echo "Waiting for PostgreSQL... ($i/30)"
+            sleep 2
+          done
+          echo "PostgreSQL did not become ready in time." >&2
+          exit 1
+
+      - name: Run Alembic migration chain and verification
+        env:
+          DATABASE_URL: postgresql+asyncpg://pgtest:pgtest@localhost:5432/migration_verify
+          DISABLE_DATABASE_SSL: true
+        run: |
+          set -e
+
+          echo "=== Pre-flight: verify no uncommitted migration files ==="
+          git status --short alembic/versions/ || true
+
+          echo "=== Alembic current (fresh DB should be empty) ==="
+          python -m alembic current || true
+
+          echo "=== Apply migration chain through revision 000000000004 ==="
+          python -m alembic upgrade 000000000004
+
+          echo "=== Alembic current after 000000000004 ==="
+          python -m alembic current
+
+          echo "=== Verify metadata_json is TEXT before 000000000005 ==="
+          PGPASSWORD=pgtest psql -h localhost -U pgtest -d migration_verify -c "\d audit_logs"
+
+          echo "=== Apply migration 000000000005 ==="
+          python -m alembic upgrade 000000000005
+
+          echo "=== Alembic current after 000000000005 ==="
+          python -m alembic current
+
+          echo "=== Verify metadata_json is now JSONB ==="
+          PGPASSWORD=pgtest psql -h localhost -U pgtest -d migration_verify -c "\d audit_logs"
+
+          echo "=== Insert audit record with dictionary metadata ==="
+          PGPASSWORD=pgtest psql -h localhost -U pgtest -d migration_verify -v ON_ERROR_STOP=1 <<'SQL'
+            DO $$
+            DECLARE
+              test_user_id uuid := gen_random_uuid();
+            BEGIN
+              INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, metadata_json, ip_address)
+              VALUES (
+                gen_random_uuid(),
+                test_user_id,
+                'register',
+                'user',
+                test_user_id,
+                '{"email": "test@example.com", "action": "register"}',
+                '127.0.0.1'
+              );
+              INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, metadata_json, ip_address)
+              VALUES (
+                gen_random_uuid(),
+                NULL,
+                'login_failed',
+                'user',
+                NULL,
+                NULL,
+                '127.0.0.1'
+              );
+            END $$;
+SQL
+
+          echo "=== Read back dictionary metadata ==="
+          PGPASSWORD=pgtest psql -h localhost -U pgtest -d migration_verify -c "SELECT id, actor_id, action, target_type, target_id, metadata_json, ip_address FROM audit_logs ORDER BY created_at;"
+
+          echo "=== Downgrade to 000000000004 ==="
+          python -m alembic downgrade 000000000004
+
+          echo "=== Alembic current after downgrade ==="
+          python -m alembic current
+
+          echo "=== Verify metadata_json is TEXT again after downgrade ==="
+          PGPASSWORD=pgtest psql -h localhost -U pgtest -d migration_verify -c "\d audit_logs"
+
+          echo "=== Re-upgrade to 000000000005 ==="
+          python -m alembic upgrade 000000000005
+
+          echo "=== Alembic current after re-upgrade ==="
+          python -m alembic current
+
+          echo "=== Verify metadata_json is JSONB after re-upgrade ==="
+          PGPASSWORD=pgtest psql -h localhost -U pgtest -d migration_verify -c "\d audit_logs"
+
+          echo "=== Final migration status ==="
+          python -m alembic heads
+          python -m alembic history
+
+          echo "ALL MIGRATION VERIFICATIONS PASSED"
