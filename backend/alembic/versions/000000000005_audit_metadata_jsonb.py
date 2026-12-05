@@ -19,6 +19,7 @@ Rollback converts jsonb back to text.
 
 from alembic import op
 import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
 
 revision = '000000000005'
 down_revision = '000000000004'
@@ -31,7 +32,7 @@ def upgrade() -> None:
         'audit_logs',
         'metadata_json',
         existing_type=sa.Text(),
-        type_=sa.JSON(),
+        type_=postgresql.JSONB(),
         postgresql_using='metadata_json::jsonb',
         existing_nullable=True,
     )
@@ -41,7 +42,7 @@ def downgrade() -> None:
     op.alter_column(
         'audit_logs',
         'metadata_json',
-        existing_type=sa.JSON(),
+        existing_type=postgresql.JSONB(),
         type_=sa.Text(),
         postgresql_using='metadata_json::text',
         existing_nullable=True,

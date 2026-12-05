@@ -106,7 +106,7 @@ async def insert_and_read_metadata(database_url: str) -> None:
     assert len(dict_rows) >= 1, "Expected register row with dictionary metadata"
 
 
-async def alembic_heads() -> str:
+def alembic_heads() -> str:
     result = subprocess.run(
         [sys.executable, "-m", "alembic", "heads"],
         capture_output=True,
