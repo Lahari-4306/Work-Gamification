@@ -99,9 +99,9 @@ async def insert_and_read_metadata(database_url: str) -> None:
     for row in rows:
         print(dict(row))
 
-    # Verify NULL actor_id works
-    null_rows = [r for r in rows if r["actor_id"] is None]
-    assert len(null_rows) >= 1, "Expected at least one NULL actor_id row"
+    # Verify NULL metadata_json works
+    null_rows = [r for r in rows if r["metadata_json"] is None]
+    assert len(null_rows) >= 1, "Expected at least one NULL metadata_json row"
 
     # Verify dictionary round trip
     dict_rows = [r for r in rows if r["action"] == "register"]
