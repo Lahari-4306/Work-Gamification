@@ -164,7 +164,8 @@ def main() -> None:
     print("=== Insert audit record with dictionary metadata ===")
     asyncio.run(insert_and_read_metadata(database_url))
 
-    print("=== Downgrade to 000000000004 ===")    run_alembic([sys.executable, "-m", "alembic", "downgrade", "000000000004"])
+    print("=== Downgrade to 000000000004 ===")
+    run_alembic([sys.executable, "-m", "alembic", "downgrade", "000000000004"])
 
     print("=== Alembic current after downgrade ===")
     run_alembic([sys.executable, "-m", "alembic", "current"])
