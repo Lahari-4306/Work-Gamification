@@ -386,12 +386,5 @@ npm run build
 
 ---
 
-## 📄 License
 
-MIT License — see `LICENSE` file (to be added).
 
----
-
-## 🤝 Contributing
-
-See `CONTRIBUTING.md` (to be added) for development workflow, code style, and PR process.
